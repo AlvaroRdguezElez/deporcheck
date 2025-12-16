@@ -1,0 +1,143 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DeporCheck — Deporte en Local</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">Depor Check</div>
+      <div>
+        <h1>DeporCheck</h1>
+        <p>Mejora tu rendimiento</p>
+      </div>
+    </div>
+    <div class="env">
+      <label>Temp. ambiente (°C)
+        <input id="envTemp" type="number" step="0.1" value="20" />
+      </label>
+      <label>Sexo
+        <select id="userSex">
+          <option value="m">Hombre</option>
+          <option value="f">Mujer</option>
+        </select>
+      </label>
+      <label>Peso (kg)
+        <input id="userWeight" type="number" step="0.1" value="70" />
+      </label>
+      <button id="saveEnv" class="btn">Guardar perfil</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="tabs">
+      <button class="tab active" data-tab="run">Correr</button>
+      <button class="tab" data-tab="bike">Bici</button>
+      <button class="tab" data-tab="swim">Natación</button>
+      <button class="tab" data-tab="overview">Resumen</button>
+      <button class="tab" data-tab="planner">Plan</button>
+    </nav>
+
+    <section id="run" class="tab-panel active">
+      <h2>Registrar — Correr</h2>
+      <form class="grid" id="runForm">
+        <label>Fecha <input type="date" id="runDate" required /></label>
+        <label>Duración (min) <input type="number" id="runMin" step="1" required /></label>
+        <label>Distancia (km) <input type="number" id="runKm" step="0.01" required /></label>
+        <label>FC media (bpm) <input type="number" id="runHr" step="1" /></label>
+        <label>RPE (1-10) <input type="range" id="runRpe" min="1" max="10" value="5" /></label>
+        <label>Terreno
+          <select id="runSurface">
+            <option>Asfalto</option><option>Tierra</option><option>Mixto</option><option>Cinta</option>
+          </select>
+        </label>
+        <label>Comentarios
+          <input type="text" id="runNotes" placeholder="Series, cuestas, etc." />
+        </label>
+        <button class="btn primary" type="submit">Añadir sesión</button>
+      </form>
+      <div class="cards" id="runInsights"></div>
+      <canvas id="runChart" width="900" height="260" class="chart"></canvas>
+      <div id="runList" class="list"></div>
+    </section>
+
+    <section id="bike" class="tab-panel">
+      <h2>Registrar — Bici</h2>
+      <form class="grid" id="bikeForm">
+        <label>Fecha <input type="date" id="bikeDate" required /></label>
+        <label>Duración (min) <input type="number" id="bikeMin" step="1" required /></label>
+        <label>Distancia (km) <input type="number" id="bikeKm" step="0.01" required /></label>
+        <label>FC media (bpm) <input type="number" id="bikeHr" step="1" /></label>
+        <label>RPE (1-10) <input type="range" id="bikeRpe" min="1" max="10" value="5" /></label>
+        <label>Terreno
+          <select id="bikeSurface">
+            <option>Carretera</option><option>MTB</option><option>Rodillo</option><option>Gravel</option>
+          </select>
+        </label>
+        <label>Comentarios <input type="text" id="bikeNotes" /></label>
+        <button class="btn primary" type="submit">Añadir sesión</button>
+      </form>
+      <div class="cards" id="bikeInsights"></div>
+      <canvas id="bikeChart" width="900" height="260" class="chart"></canvas>
+      <div id="bikeList" class="list"></div>
+    </section>
+
+    <section id="swim" class="tab-panel">
+      <h2>Registrar — Natación</h2>
+      <form class="grid" id="swimForm">
+        <label>Fecha <input type="date" id="swimDate" required /></label>
+        <label>Duración (min) <input type="number" id="swimMin" step="1" required /></label>
+        <label>Distancia (m) <input type="number" id="swimM" step="1" required /></label>
+        <label>RPE (1-10) <input type="range" id="swimRpe" min="1" max="10" value="5" /></label>
+        <label>Estilo
+          <select id="swimStyle">
+            <option>Crol</option><option>Espalda</option><option>Braza</option><option>Mariposa</option>
+          </select>
+        </label>
+        <label>Comentarios <input type="text" id="swimNotes" /></label>
+        <button class="btn primary" type="submit">Añadir sesión</button>
+      </form>
+      <div class="cards" id="swimInsights"></div>
+      <canvas id="swimChart" width="900" height="260" class="chart"></canvas>
+      <div id="swimList" class="list"></div>
+    </section>
+
+    <section id="overview" class="tab-panel">
+      <h2>Resumen — Carga, Tendencias y Riesgo</h2>
+      <div class="cards" id="overviewCards"></div>
+      <canvas id="totalChart" width="900" height="280" class="chart"></canvas>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Consejos rápidos</h3>
+          <ul id="quickTips" class="tips"></ul>
+        </div>
+        <div class="card">
+          <h3>Plan de hidratación y energía</h3>
+          <div id="hydrationPlan"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner" class="tab-panel">
+      <h2>Plan Sugerido Siguiente 7 días</h2>
+      <p class="muted">Generado según tu ACWR, cargas recientes, preferencias y temperatura.</p>
+      <div id="planWeek" class="plan"></div>
+      <button id="regenPlan" class="btn">Regenerar plan</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <button id="seedDemo" class="btn">Generar datos aleatorios</button>
+    <button id="exportData" class="btn">Exportar datos (.json)</button>
+    <button id="importDataBtn" class="btn">Importar datos</button>
+    <input id="importData" type="file" accept="application/json" hidden />
+    <button id="resetAll" class="btn danger">Borrar todo</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
